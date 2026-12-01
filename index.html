@@ -5,108 +5,317 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thawling – Privacy Policy / Gizlilik Politikası</title>
 <meta name="description" content="Privacy policy of the mobile game Thawling. / Thawling mobil oyununun gizlilik politikası.">
+<meta name="theme-color" content="#8fb7cc">
 <style>
-  :root { color-scheme: light dark; --bg:#f4f8fb; --card:#ffffff; --ink:#1c2630; --dim:#5b6b78; --line:#d5e0e8; --accent:#3d6f93; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#10161c; --card:#18222b; --ink:#e8eef3; --dim:#9db0bd; --line:#2a3946; --accent:#8fbbd9; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
-  header { padding: 32px 0 8px; }
-  h1 { font-size: 1.9rem; margin: 0 0 4px; letter-spacing: .02em; }
-  .sub { color: var(--dim); margin: 0 0 16px; }
-  nav a { color: var(--accent); margin-right: 16px; text-decoration: none; font-weight: 600; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 20px 20px; margin: 20px 0; }
-  h2 { font-size: 1.3rem; margin: 18px 0 6px; }
-  h3 { font-size: 1.05rem; margin: 18px 0 4px; }
-  p, li { margin: 6px 0; }
-  ul { padding-left: 22px; }
-  a { color: var(--accent); }
-  .date { color: var(--dim); font-size: .9rem; }
+  /* ---- Gündüz (varsayılan) ---- */
+  :root {
+    --sky-top:#7fa9c4; --sky-mid:#bcd8e2; --sky-low:#e9f1ee;
+    --sun:#ffe69a; --sun-glow:rgba(255,236,160,.55);
+    --far:#a9c4d6; --mid:#8fb0c6; --snow:#f4f8fb; --snow-line:#ffffff; --pine:#35586b; --pine-cap:#f4f8fb;
+    --paper:rgba(250,247,240,.90); --paper-line:rgba(60,80,100,.14); --stripe:rgba(60,90,120,.06);
+    --ink:#1f2a33; --dim:#5c6b77; --accent:#b0680a; --link:#2f6f98; --title:#2c3e4b;
+    --stars:0; --moon:0; --sunshow:1; --flake:#ffffff;
+  }
+  /* ---- Gece ---- */
+  :root[data-theme="night"] {
+    --sky-top:#0d1330; --sky-mid:#27346a; --sky-low:#4a5a96;
+    --far:#2c3a73; --mid:#222e60; --snow:#c9d4ec; --snow-line:#e4ebfa; --pine:#101a3c; --pine-cap:#c9d4ec;
+    --paper:rgba(24,32,62,.88); --paper-line:rgba(190,205,240,.18); --stripe:rgba(190,205,240,.06);
+    --ink:#e8eefb; --dim:#a8b6d6; --accent:#ffd978; --link:#9cc4f0; --title:#eef2ff;
+    --stars:1; --moon:1; --sunshow:0; --sun-glow:rgba(200,215,255,.0);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="day"]) {
+      --sky-top:#0d1330; --sky-mid:#27346a; --sky-low:#4a5a96;
+      --far:#2c3a73; --mid:#222e60; --snow:#c9d4ec; --snow-line:#e4ebfa; --pine:#101a3c; --pine-cap:#c9d4ec;
+      --paper:rgba(24,32,62,.88); --paper-line:rgba(190,205,240,.18); --stripe:rgba(190,205,240,.06);
+      --ink:#e8eefb; --dim:#a8b6d6; --accent:#ffd978; --link:#9cc4f0; --title:#eef2ff;
+      --stars:1; --moon:1; --sunshow:0; --sun-glow:rgba(200,215,255,.0);
+    }
+  }
+
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; color:var(--ink); min-height:100vh;
+    background:linear-gradient(180deg,var(--sky-top) 0,var(--sky-mid) 520px,var(--sky-low) 100%) fixed;
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    transition:background .6s, color .6s;
+  }
+
+  /* ---- Sahne ---- */
+  .hero { position:relative; height:430px; overflow:hidden; }
+  .sun, .moon { position:absolute; border-radius:50%; transition:opacity .8s; }
+  .sun  { width:96px; height:96px; right:14%; top:44px; background:var(--sun); opacity:var(--sunshow);
+          box-shadow:0 0 90px 40px var(--sun-glow); }
+  .moon { width:70px; height:70px; right:16%; top:52px; opacity:var(--moon); background:transparent; box-shadow:inset -16px 4px 0 0 #e8edfb; }
+  .stars { position:absolute; inset:0; opacity:var(--stars); transition:opacity .8s;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent), radial-gradient(1.2px 1.2px at 26% 42%,#dfe7ff,transparent),
+      radial-gradient(1.8px 1.8px at 41% 14%,#fff,transparent), radial-gradient(1.2px 1.2px at 58% 36%,#dfe7ff,transparent),
+      radial-gradient(1.6px 1.6px at 70% 20%,#fff,transparent), radial-gradient(1.2px 1.2px at 83% 46%,#dfe7ff,transparent),
+      radial-gradient(1.6px 1.6px at 92% 12%,#fff,transparent), radial-gradient(1.2px 1.2px at 6% 52%,#dfe7ff,transparent); }
+  .scene { position:absolute; left:0; right:0; bottom:0; width:100%; height:300px; display:block; }
+  .scene .far { fill:var(--far); } .scene .mid { fill:var(--mid); } .scene .snow { fill:var(--snow); }
+  .scene .rim { fill:none; stroke:var(--snow-line); stroke-width:3; stroke-linecap:round; }
+  .scene .pine { fill:var(--pine); } .scene .cap { fill:var(--pine-cap); } .scene .trunk { fill:var(--pine); }
+  .scene .ball { fill:var(--snow); stroke:rgba(90,120,160,.35); stroke-width:2; }
+  .pines { position:absolute; right:clamp(0px,3vw,70px); bottom:58px; width:clamp(150px,22vw,290px); height:auto; }
+  .pines .pine,.pines .trunk { fill:var(--pine); } .pines .cap { fill:var(--pine-cap); }
+  .snowman { position:absolute; left:clamp(6px,7vw,140px); bottom:60px; width:clamp(92px,12vw,150px); height:auto; }
+  .snowman .ball { fill:var(--snow); stroke:rgba(90,120,160,.35); stroke-width:2; }
+  .flakes { position:absolute; inset:0; pointer-events:none; }
+  .flakes i { position:absolute; top:-10px; width:var(--s); height:var(--s); border-radius:50%; background:var(--flake); opacity:.85;
+    animation:fall var(--d) linear var(--delay) infinite; }
+  @keyframes fall { to { transform:translate3d(var(--dx),480px,0); } }
+  @media (prefers-reduced-motion: reduce) { .flakes { display:none; } html { scroll-behavior:auto; } }
+
+  .title-wrap { position:absolute; left:0; right:0; top:84px; text-align:center; padding:0 12px; }
+  h1 { margin:0; color:var(--title); font-weight:200; font-size:clamp(2rem,9vw,4.6rem); letter-spacing:.42em; padding-left:.42em;
+       font-family:"Helvetica Neue",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; text-shadow:0 2px 24px rgba(255,255,255,.25); }
+  .orn { display:flex; align-items:center; justify-content:center; gap:14px; margin:10px auto 8px; width:min(380px,70%); }
+  .orn::before,.orn::after { content:""; height:1px; flex:1; background:var(--title); opacity:.5; }
+  .orn b { width:9px; height:9px; background:var(--title); opacity:.7; transform:rotate(45deg); }
+  .tag { margin:0; color:var(--title); opacity:.8; letter-spacing:.12em; font-size:.95rem; }
+
+  /* ---- Üst çubuk: dil ve gece-gündüz ---- */
+  .bar { position:absolute; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; z-index:3; }
+  .seg { display:inline-flex; border-radius:6px; overflow:hidden; background:var(--paper); border:1px solid var(--paper-line); backdrop-filter:blur(6px); }
+  .seg button { appearance:none; border:0; background:transparent; color:var(--dim); font:inherit; font-weight:600; font-size:.9rem; padding:7px 16px; cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  .seg button:not([aria-pressed="true"]) { color:var(--ink); opacity:.75; }
+  .mode { appearance:none; width:38px; height:38px; border-radius:6px; border:1px solid var(--paper-line); background:var(--paper); color:var(--ink);
+          cursor:pointer; display:grid; place-items:center; backdrop-filter:blur(6px); }
+  .mode svg { width:20px; height:20px; fill:currentColor; }
+  svg[hidden] { display:none; }
+  button:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+  /* ---- İçerik ---- */
+  main { position:relative; z-index:2; max-width:780px; margin:-22px auto 0; padding:0 16px 40px; }
+  .card { background:var(--paper); border:1px solid var(--paper-line); border-radius:14px; backdrop-filter:blur(8px);
+          box-shadow:0 12px 40px rgba(20,40,60,.14); overflow:hidden; }
+  .intro { padding:22px 24px; }
+  .intro .date { margin:0 0 6px; color:var(--dim); font-size:.88rem; letter-spacing:.04em; }
+  .intro p { margin:6px 0; }
+  .facts { display:flex; flex-wrap:wrap; gap:6px 20px; margin:14px 0 0; padding:0; list-style:none; }
+  .facts li { display:flex; align-items:center; gap:8px; color:var(--ink); font-weight:600; font-size:.95rem; }
+  .facts svg { width:20px; height:20px; fill:var(--accent); flex:none; }
+
+  .rows { margin-top:18px; }
+  .row { display:grid; grid-template-columns:44px 1fr; gap:0 14px; padding:18px 22px; }
+  .row:nth-child(odd) { background:var(--stripe); }
+  .row .ic { width:44px; height:44px; display:grid; place-items:center; }
+  .row .ic svg { width:30px; height:30px; fill:var(--ink); opacity:.9; }
+  .row .ic.hot svg { fill:var(--accent); opacity:1; }
+  .row h2 { margin:2px 0 4px; font-size:1.12rem; font-weight:650; }
+  .row p, .row li { margin:4px 0; color:var(--ink); }
+  .row ul { margin:6px 0; padding-left:20px; }
+  a { color:var(--link); }
+
+  footer { text-align:center; color:var(--ink); padding:26px 16px 40px; }
+  footer p { margin:4px 0; }
+  .fine { color:var(--dim); font-size:.88rem; }
+
+  [data-lang][hidden] { display:none !important; }
+  @media (max-width:560px) {
+    .hero { height:390px; } .title-wrap { top:92px; } .row { grid-template-columns:36px 1fr; padding:16px 16px; gap:0 10px; }
+    .row .ic { width:36px; height:36px; } .row .ic svg { width:26px; height:26px; } .intro { padding:18px 16px; }
+    main { margin-top:-16px; }
+  }
 </style>
 </head>
 <body>
+
+<div class="hero" aria-hidden="false">
+  <div class="stars"></div>
+  <div class="sun"></div>
+  <div class="moon"></div>
+  <div class="flakes" id="flakes" aria-hidden="true"></div>
+
+  <svg class="scene hills" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="far" d="M0 190 L120 120 L190 160 L300 90 L400 170 L520 110 L640 175 L760 100 L880 165 L1000 115 L1110 170 L1200 135 L1200 300 L0 300Z"/>
+    <path class="mid" d="M0 215 C160 160 280 195 420 205 C560 215 700 150 860 175 C980 195 1090 185 1200 165 L1200 300 L0 300Z"/>
+    <path class="snow" d="M0 250 C140 215 300 232 460 244 C640 258 760 214 940 226 C1060 234 1140 248 1200 238 L1200 300 L0 300Z"/>
+    <path class="rim" d="M0 250 C140 215 300 232 460 244 C640 258 760 214 940 226 C1060 234 1140 248 1200 238"/>
+  </svg>
+  <!-- çamlar: sağ kenara bağlı -->
+  <svg class="pines" viewBox="0 0 260 130" aria-hidden="true">
+    <g transform="translate(70 6)"><rect class="trunk" x="-5" y="92" width="10" height="26"/><path class="pine" d="M0 0 L36 56 L18 56 L46 98 L-46 98 L-18 56 L-36 56Z"/><path class="cap" d="M0 0 L14 22 L-14 22Z"/><path class="cap" d="M-14 60 L14 60 L26 78 L-26 78Z" opacity=".9"/></g>
+    <g transform="translate(160 30) scale(.8)"><rect class="trunk" x="-5" y="92" width="10" height="26"/><path class="pine" d="M0 0 L36 56 L18 56 L46 98 L-46 98 L-18 56 L-36 56Z"/><path class="cap" d="M0 0 L14 22 L-14 22Z"/></g>
+    <g transform="translate(225 48) scale(.62)"><rect class="trunk" x="-5" y="92" width="10" height="26"/><path class="pine" d="M0 0 L36 56 L18 56 L46 98 L-46 98 L-18 56 L-36 56Z"/><path class="cap" d="M0 0 L14 22 L-14 22Z"/></g>
+  </svg>
+  <!-- kardan adam: sol kenara bağlı -->
+  <svg class="snowman" viewBox="-70 -20 140 132" aria-hidden="true">
+    <ellipse cx="0" cy="104" rx="46" ry="7" fill="rgba(60,90,130,.18)"/>
+    <circle class="ball" cx="0" cy="78" r="34"/><circle class="ball" cx="0" cy="32" r="25"/>
+    <circle cx="-8" cy="27" r="3" fill="#2b3340"/><circle cx="8" cy="27" r="3" fill="#2b3340"/>
+    <path d="M0 33 L20 38 L0 41Z" fill="#e8883a"/>
+    <rect x="-26" y="48" width="52" height="9" rx="4" fill="#c4533f"/><rect x="12" y="52" width="9" height="26" rx="3" fill="#c4533f"/>
+    <rect x="-15" y="2" width="30" height="7" rx="2" fill="#2e4a63"/><rect x="-10" y="-14" width="20" height="18" rx="3" fill="#2e4a63"/>
+    <circle cx="0" cy="68" r="2.6" fill="#2b3340"/><circle cx="0" cy="80" r="2.6" fill="#2b3340"/><circle cx="0" cy="92" r="2.6" fill="#2b3340"/>
+    <path d="M-24 40 L-60 22" stroke="#6a4f3b" stroke-width="3" stroke-linecap="round"/><path d="M24 40 L56 20" stroke="#6a4f3b" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Language / Dil">
+      <button type="button" id="b-en" aria-pressed="true">EN</button><button type="button" id="b-tr" aria-pressed="false">TR</button>
+    </div>
+    <button class="mode" id="mode" type="button" aria-label="Day / night · Gündüz / gece">
+      <svg id="ico-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.7 6.7 0 0 0 20 14.5Z"/></svg>
+      <svg id="ico-sun" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="4.6"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></svg>
+    </button>
+  </div>
+
+  <div class="title-wrap">
+    <h1>THAWLING</h1>
+    <div class="orn"><b></b></div>
+    <p class="tag" data-lang="en">PRIVACY POLICY</p>
+    <p class="tag" data-lang="tr" hidden>GİZLİLİK POLİTİKASI</p>
+  </div>
+</div>
+
 <main>
-<header>
-  <h1>Thawling</h1>
-  <p class="sub">Privacy Policy &middot; Gizlilik Politikası</p>
-  <nav><a href="#en">English</a><a href="#tr">Türkçe</a></nav>
-</header>
+  <!-- ===================== ENGLISH ===================== -->
+  <div data-lang="en" id="en">
+    <section class="card intro">
+      <p class="date">Last updated: December 1, 2026</p>
+      <p>Thawling is a calm, single-player snowball game by <strong>cemreonur</strong>. This page explains what the game does with information. The short version: it keeps to itself.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6Z"/></svg>No data collected</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-6.4 9a6.4 6.4 0 0 1 10.7-4.7L7.3 16.3A6.4 6.4 0 0 1 5.6 12Zm6.4 6.4a6.4 6.4 0 0 1-4.3-1.7l9-9A6.4 6.4 0 0 1 12 18.4Z"/></svg>No ads</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 7V7a3 3 0 0 1 6 0v2H9Z"/></svg>No accounts or tracking</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 4.5c3.1 0 5.9 1.1 8.2 3L22 5.3A15.3 15.3 0 0 0 12 2 15.3 15.3 0 0 0 2 5.3l1.8 2.2a12.8 12.8 0 0 1 8.2-3Zm0 5c1.8 0 3.5.6 4.9 1.6l1.8-2.2A10.4 10.4 0 0 0 12 7 10.4 10.4 0 0 0 5.3 8.9l1.8 2.2A8.1 8.1 0 0 1 12 9.5Zm0 5a5.4 5.4 0 0 1 2 .4l-2 2.5-2-2.5a5.4 5.4 0 0 1 2-.4Z"/></svg>Plays fully offline</li>
+      </ul>
+    </section>
 
-<section id="en" lang="en">
-  <h2>Privacy Policy</h2>
-  <p class="date">Last updated: December 1, 2026</p>
-  <p>Thawling ("the game") is a single-player snowball game developed by <strong>cemreonur</strong>. This policy explains what information the game uses. In short: the game has no accounts, no advertising, no in-app purchases and no analytics, and we do not run any servers that receive your data.</p>
+    <section class="card rows">
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/></svg></div>
+        <div><h2>1. Information we collect</h2><p>None. We do not collect, receive or store any personal information, and we run no servers that receive data from the game. Nothing about you or your device is sent to us.</p></div></article>
 
-  <h3>1. Information we collect</h3>
-  <p>We do not collect, receive or store any personal information. Nothing about you or your device is sent to us.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm4 18.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2ZM8 5v11h8V5H8Z"/></svg></div>
+        <div><h2>2. What stays on your device</h2><p>To work, the game saves a few things only on your device: your best score, settings (sound levels, language), tutorial progress and achievement progress. It can also keep a small run log (distance, score, how the run ended) in a file on your device. That log is never uploaded; you can switch it off or delete it in Settings. Uninstalling the game removes everything.</p></div></article>
 
-  <h3>2. Information stored on your device</h3>
-  <p>The game saves the following only on your device so that it can work: your best score, settings (sound levels, language), tutorial progress and achievement progress. The game can also keep a small run log (distance, score, cause of the run ending) in a file on your device; it is never uploaded, and you can turn it off or delete it in Settings. Uninstalling the game removes all of this.</p>
+      <article class="row"><div class="ic hot"><svg viewBox="0 0 24 24"><path d="M12 1.5 13.6 5l3.8.5-2.8 2.7.7 3.8L12 10.1 8.7 12l.7-3.8L6.6 5.5 10.4 5 12 1.5ZM3 22v-9h6v9H3Zm6 0V15h6v7H9Zm6 0v-5h6v5h-6Z"/></svg></div>
+        <div><h2>3. Google Play Games and Apple Game Center <small style="font-weight:500;color:var(--dim)">(optional)</small></h2>
+          <p>If you choose to sign in, the game uses <strong>Google Play Games Services</strong> on Android or <strong>Apple Game Center</strong> on iOS to unlock achievements and send your best score to the leaderboard. Then your player ID and name, your achievements and your best score are sent to Google or Apple and may be shown to other players (for example friends on the leaderboard) according to your settings there. Google and Apple handle this under their own privacy policies:</p>
+          <ul><li>Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li><li>Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></li></ul>
+          <p>Signing in is optional. The whole game can be played without it; achievements and best score then stay on your device only.</p></div></article>
 
-  <h3>3. Google Play Games Services and Apple Game Center (optional)</h3>
-  <p>If you choose to sign in, the game uses <strong>Google Play Games Services</strong> on Android or <strong>Apple Game Center</strong> on iOS to unlock achievements and to submit your high score to the leaderboard. In that case your player ID and name, your achievements and your high score are sent to Google or Apple and may be shown to other players (for example to your friends on the leaderboard) according to your settings in those services. This is handled by Google and Apple under their own privacy policies:</p>
-  <ul>
-    <li>Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-    <li>Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></li>
-  </ul>
-  <p>Signing in is optional. The game can be played in full without signing in; achievements and best score are then kept only on your device.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 4.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></div>
+        <div><h2>4. Photos</h2><p>The camera button makes a poster picture of your game. It is saved to your photo library only when you tap it; on iOS the game asks only for permission to add pictures and cannot read your photos. Sharing the poster opens your device's share sheet and happens only when you choose it. The game never looks at your other photos.</p></div></article>
 
-  <h3>4. Photos</h3>
-  <p>The camera button creates a poster picture of your game. It is saved to your photo library only when you tap that button (on iOS the game only asks for permission to add pictures, it cannot read your photos). Sharing the poster opens your device's share sheet and happens only when you choose to do it. The game never accesses your other photos.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-6.4 9a6.4 6.4 0 0 1 10.7-4.7L7.3 16.3A6.4 6.4 0 0 1 5.6 12Zm6.4 6.4a6.4 6.4 0 0 1-4.3-1.7l9-9A6.4 6.4 0 0 1 12 18.4Z"/></svg></div>
+        <div><h2>5. Advertising, analytics and purchases</h2><p>The game has no advertising, no third-party analytics or tracking tools and no in-app purchases.</p></div></article>
 
-  <h3>5. Advertising, analytics and purchases</h3>
-  <p>The game contains no advertising, no third-party analytics or tracking tools and no in-app purchases.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Arial,sans-serif" fill="var(--paper)">13+</text></svg></div>
+        <div><h2>6. Children</h2><p>The game is not directed at children under 13. Since it collects no personal information, we do not knowingly collect information from anyone.</p></div></article>
 
-  <h3>6. Children</h3>
-  <p>The game is not directed at children under 13. Because the game does not collect personal information, we do not knowingly collect information from anyone.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a3.5 3.5 0 0 1 3.5 3.5V8H18a2 2 0 0 1 2 2v2h-2.2a2.8 2.8 0 1 0 0 5.6H20V20a2 2 0 0 1-2 2h-4v-2.2a2.8 2.8 0 1 0-5.6 0V22H6a2 2 0 0 1-2-2v-4h2.2a2.8 2.8 0 1 0 0-5.6H4V10a2 2 0 0 1 2-2h2.5V5.5A3.5 3.5 0 0 1 12 2Z"/></svg></div>
+        <div><h2>7. Your choices</h2><p>There is no account to delete. Reset your best score or delete the run log in Settings, or uninstall the game to remove everything stored on your device. To manage data held by Google Play Games or Apple Game Center, use the settings of those services.</p></div></article>
 
-  <h3>7. Your choices</h3>
-  <p>There is no account to delete. You can reset your best score, delete the run log in Settings, or uninstall the game to remove all data stored on your device. To manage data held by Google Play Games or Apple Game Center, use the settings of those services.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2.2A6.8 6.8 0 1 1 12 5.2V8l5-4-5-4v3Z"/></svg></div>
+        <div><h2>8. Changes</h2><p>If this policy changes, the new version will be published at this address with a new date.</p></div></article>
+    </section>
 
-  <h3>8. Changes</h3>
-  <p>If this policy changes, the new version will be published at this address with an updated date.</p>
+    <footer>
+      <p><strong>Questions?</strong> <a href="mailto:cemreonur.bas@gmail.com">cemreonur.bas@gmail.com</a></p>
+      <p class="fine">Thawling · cemreonur</p>
+    </footer>
+  </div>
 
-  <h3>9. Contact</h3>
-  <p>Questions about this policy: <a href="mailto:cemreonur.bas@gmail.com">cemreonur.bas@gmail.com</a></p>
-</section>
+  <!-- ===================== TÜRKÇE ===================== -->
+  <div data-lang="tr" id="tr" hidden>
+    <section class="card intro">
+      <p class="date">Son güncelleme: 1 Aralık 2026</p>
+      <p>Thawling, <strong>cemreonur</strong> tarafından geliştirilen sakin, tek kişilik bir kartopu oyunudur. Bu sayfa, oyunun bilgilerle ne yaptığını anlatır. Kısaca: her şey sizde kalır.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6Z"/></svg>Veri toplamıyor</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-6.4 9a6.4 6.4 0 0 1 10.7-4.7L7.3 16.3A6.4 6.4 0 0 1 5.6 12Zm6.4 6.4a6.4 6.4 0 0 1-4.3-1.7l9-9A6.4 6.4 0 0 1 12 18.4Z"/></svg>Reklam yok</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 7V7a3 3 0 0 1 6 0v2H9Z"/></svg>Hesap ya da izleme yok</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 4.5c3.1 0 5.9 1.1 8.2 3L22 5.3A15.3 15.3 0 0 0 12 2 15.3 15.3 0 0 0 2 5.3l1.8 2.2a12.8 12.8 0 0 1 8.2-3Zm0 5c1.8 0 3.5.6 4.9 1.6l1.8-2.2A10.4 10.4 0 0 0 12 7 10.4 10.4 0 0 0 5.3 8.9l1.8 2.2A8.1 8.1 0 0 1 12 9.5Zm0 5a5.4 5.4 0 0 1 2 .4l-2 2.5-2-2.5a5.4 5.4 0 0 1 2-.4Z"/></svg>Tamamen çevrimdışı oynanır</li>
+      </ul>
+    </section>
 
-<section id="tr" lang="tr">
-  <h2>Gizlilik Politikası</h2>
-  <p class="date">Son güncelleme: 1 Aralık 2026</p>
-  <p>Thawling ("oyun"), <strong>cemreonur</strong> tarafından geliştirilen tek kişilik bir kartopu oyunudur. Bu politika, oyunun hangi bilgileri kullandığını açıklar. Kısaca: oyunda hesap, reklam, uygulama içi satın alma ve analitik yoktur; verilerinizi alan herhangi bir sunucu işletmiyoruz.</p>
+    <section class="card rows">
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/></svg></div>
+        <div><h2>1. Topladığımız bilgiler</h2><p>Hiçbiri. Kişisel bilgi toplamıyor, almıyor ve saklamıyoruz; oyundan veri alan bir sunucu işletmiyoruz. Sizinle ya da cihazınızla ilgili hiçbir şey bize gönderilmez.</p></div></article>
 
-  <h3>1. Topladığımız bilgiler</h3>
-  <p>Kişisel bilgi toplamıyor, almıyor ve saklamıyoruz. Sizinle ya da cihazınızla ilgili hiçbir şey bize gönderilmez.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm4 18.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2ZM8 5v11h8V5H8Z"/></svg></div>
+        <div><h2>2. Cihazınızda kalanlar</h2><p>Oyun çalışabilmek için birkaç şeyi yalnızca cihazınızda saklar: en iyi skorunuz, ayarlar (ses seviyeleri, dil), öğretici ilerlemesi ve başarım ilerlemesi. Cihazınızdaki bir dosyada küçük bir koşu günlüğü (mesafe, skor, koşunun nasıl bittiği) de tutabilir. Bu günlük hiçbir yere yüklenmez; Ayarlar'dan kapatabilir ya da silebilirsiniz. Oyunu kaldırmak her şeyi siler.</p></div></article>
 
-  <h3>2. Cihazınızda saklanan bilgiler</h3>
-  <p>Oyun, çalışabilmek için şunları yalnızca cihazınızda saklar: en iyi skorunuz, ayarlar (ses seviyeleri, dil), öğretici ilerlemesi ve başarım ilerlemesi. Oyun ayrıca cihazınızdaki bir dosyada küçük bir koşu günlüğü (mesafe, skor, koşunun bitiş nedeni) tutabilir; bu günlük hiçbir yere yüklenmez, Ayarlar'dan kapatabilir veya silebilirsiniz. Oyunu kaldırmak bunların tümünü siler.</p>
+      <article class="row"><div class="ic hot"><svg viewBox="0 0 24 24"><path d="M12 1.5 13.6 5l3.8.5-2.8 2.7.7 3.8L12 10.1 8.7 12l.7-3.8L6.6 5.5 10.4 5 12 1.5ZM3 22v-9h6v9H3Zm6 0V15h6v7H9Zm6 0v-5h6v5h-6Z"/></svg></div>
+        <div><h2>3. Google Play Games ve Apple Game Center <small style="font-weight:500;color:var(--dim)">(isteğe bağlı)</small></h2>
+          <p>Giriş yapmayı seçerseniz oyun, başarımları açmak ve en iyi skorunuzu skor tablosuna göndermek için Android'de <strong>Google Play Games Hizmetleri</strong>'ni, iOS'ta <strong>Apple Game Center</strong>'ı kullanır. Bu durumda oyuncu kimliğiniz ve adınız, başarımlarınız ve en iyi skorunuz Google'a veya Apple'a gönderilir ve oradaki ayarlarınıza göre diğer oyunculara (örneğin skor tablosunda arkadaşlarınıza) gösterilebilir. Bunu Google ve Apple kendi gizlilik politikalarına göre yürütür:</p>
+          <ul><li>Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li><li>Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></li></ul>
+          <p>Giriş isteğe bağlıdır. Oyunun tamamı giriş yapmadan oynanabilir; başarımlar ve en iyi skor o zaman yalnızca cihazınızda kalır.</p></div></article>
 
-  <h3>3. Google Play Games Hizmetleri ve Apple Game Center (isteğe bağlı)</h3>
-  <p>Giriş yapmayı seçerseniz oyun, başarımları açmak ve en yüksek skorunuzu skor tablosuna göndermek için Android'de <strong>Google Play Games Hizmetleri</strong>'ni, iOS'ta <strong>Apple Game Center</strong>'ı kullanır. Bu durumda oyuncu kimliğiniz ve adınız, başarımlarınız ve en yüksek skorunuz Google'a veya Apple'a gönderilir ve bu hizmetlerdeki ayarlarınıza göre diğer oyunculara (örneğin skor tablosunda arkadaşlarınıza) gösterilebilir. Bu işlemleri Google ve Apple kendi gizlilik politikalarına göre yürütür:</p>
-  <ul>
-    <li>Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-    <li>Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></li>
-  </ul>
-  <p>Giriş isteğe bağlıdır. Oyun, giriş yapmadan da tamamen oynanabilir; başarımlar ve en iyi skor o zaman yalnızca cihazınızda tutulur.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 4.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></div>
+        <div><h2>4. Fotoğraflar</h2><p>Kamera düğmesi oyununuzdan bir poster görüntüsü yapar. Görüntü yalnızca düğmeye dokunduğunuzda fotoğraf arşivinize kaydedilir; iOS'ta oyun yalnızca görüntü ekleme izni ister, fotoğraflarınızı okuyamaz. Posteri paylaşmak cihazınızın paylaşım ekranını açar ve yalnızca siz seçtiğinizde olur. Oyun diğer fotoğraflarınıza hiç bakmaz.</p></div></article>
 
-  <h3>4. Fotoğraflar</h3>
-  <p>Kamera düğmesi oyununuzdan bir poster görüntüsü oluşturur. Görüntü yalnızca bu düğmeye dokunduğunuzda fotoğraf arşivinize kaydedilir (iOS'ta oyun yalnızca görüntü ekleme izni ister, fotoğraflarınızı okuyamaz). Posteri paylaşmak cihazınızın paylaşım ekranını açar ve yalnızca siz seçtiğinizde olur. Oyun diğer fotoğraflarınıza hiçbir zaman erişmez.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-6.4 9a6.4 6.4 0 0 1 10.7-4.7L7.3 16.3A6.4 6.4 0 0 1 5.6 12Zm6.4 6.4a6.4 6.4 0 0 1-4.3-1.7l9-9A6.4 6.4 0 0 1 12 18.4Z"/></svg></div>
+        <div><h2>5. Reklam, analitik ve satın almalar</h2><p>Oyunda reklam, üçüncü taraf analitik ya da izleme aracı ve uygulama içi satın alma yoktur.</p></div></article>
 
-  <h3>5. Reklam, analitik ve satın almalar</h3>
-  <p>Oyunda reklam, üçüncü taraf analitik ya da izleme aracı ve uygulama içi satın alma yoktur.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Arial,sans-serif" fill="var(--paper)">13+</text></svg></div>
+        <div><h2>6. Çocuklar</h2><p>Oyun 13 yaşın altındaki çocuklara yönelik değildir. Kişisel bilgi toplamadığı için kimseden bilerek bilgi toplamıyoruz.</p></div></article>
 
-  <h3>6. Çocuklar</h3>
-  <p>Oyun 13 yaşın altındaki çocuklara yönelik değildir. Oyun kişisel bilgi toplamadığı için kimseden bilerek bilgi toplamıyoruz.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a3.5 3.5 0 0 1 3.5 3.5V8H18a2 2 0 0 1 2 2v2h-2.2a2.8 2.8 0 1 0 0 5.6H20V20a2 2 0 0 1-2 2h-4v-2.2a2.8 2.8 0 1 0-5.6 0V22H6a2 2 0 0 1-2-2v-4h2.2a2.8 2.8 0 1 0 0-5.6H4V10a2 2 0 0 1 2-2h2.5V5.5A3.5 3.5 0 0 1 12 2Z"/></svg></div>
+        <div><h2>7. Seçimleriniz</h2><p>Silinecek bir hesap yoktur. En iyi skorunuzu sıfırlayabilir, koşu günlüğünü Ayarlar'dan silebilir ya da cihazınızda saklanan her şeyi kaldırmak için oyunu silebilirsiniz. Google Play Games veya Apple Game Center'da tutulan verileri yönetmek için o hizmetlerin ayarlarını kullanın.</p></div></article>
 
-  <h3>7. Seçimleriniz</h3>
-  <p>Silinecek bir hesap yoktur. En iyi skorunuzu sıfırlayabilir, koşu günlüğünü Ayarlar'dan silebilir veya cihazınızda saklanan tüm verileri kaldırmak için oyunu silebilirsiniz. Google Play Games veya Apple Game Center'da tutulan verileri yönetmek için o hizmetlerin ayarlarını kullanın.</p>
+      <article class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2.2A6.8 6.8 0 1 1 12 5.2V8l5-4-5-4v3Z"/></svg></div>
+        <div><h2>8. Değişiklikler</h2><p>Bu politika değişirse yeni sürümü bu adreste, yeni bir tarihle yayımlanır.</p></div></article>
+    </section>
 
-  <h3>8. Değişiklikler</h3>
-  <p>Bu politika değişirse yeni sürümü bu adreste, güncellenmiş tarihle yayımlanır.</p>
-
-  <h3>9. İletişim</h3>
-  <p>Bu politikayla ilgili sorularınız için: <a href="mailto:cemreonur.bas@gmail.com">cemreonur.bas@gmail.com</a></p>
-</section>
+    <footer>
+      <p><strong>Sorularınız mı var?</strong> <a href="mailto:cemreonur.bas@gmail.com">cemreonur.bas@gmail.com</a></p>
+      <p class="fine">Thawling · cemreonur</p>
+    </footer>
+  </div>
 </main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // Kar: küçük, yavaş, rastgele taneler (hareket azaltma tercihinde CSS gizler).
+  var box = document.getElementById('flakes');
+  for (var i = 0; i < 46; i++) {
+    var f = document.createElement('i');
+    var s = 2 + Math.random() * 4;
+    f.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;--s:' + s.toFixed(1) + 'px;--d:' + (7 + Math.random() * 9).toFixed(1) +
+      's;--delay:-' + (Math.random() * 16).toFixed(1) + 's;--dx:' + (Math.random() * 60 - 30).toFixed(0) + 'px;opacity:' + (0.45 + Math.random() * 0.5).toFixed(2);
+    box.appendChild(f);
+  }
+
+  // Dil: tarayıcı dili Türkçe ise Türkçe aç; #tr / #en bağlantıları da çalışır.
+  var panes = document.querySelectorAll('[data-lang]');
+  function setLang(l) {
+    root.lang = l;
+    for (var i = 0; i < panes.length; i++) panes[i].hidden = panes[i].getAttribute('data-lang') !== l;
+    document.getElementById('b-en').setAttribute('aria-pressed', String(l === 'en'));
+    document.getElementById('b-tr').setAttribute('aria-pressed', String(l === 'tr'));
+    try { localStorage.setItem('thawling-lang', l); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('thawling-lang'); } catch (e) {}
+  var hash = location.hash === '#tr' ? 'tr' : location.hash === '#en' ? 'en' : null;
+  setLang(hash || saved || ((navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en'));
+  document.getElementById('b-en').onclick = function () { setLang('en'); };
+  document.getElementById('b-tr').onclick = function () { setLang('tr'); };
+
+  // Gündüz / gece: sistem tercihine uyar, düğmeyle değiştirilir.
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isNight() { var t = root.getAttribute('data-theme'); return t ? t === 'night' : !!(mq && mq.matches); }
+  function paintMode() {
+    var n = isNight();
+    // SVG öğelerinde 'hidden' IDL özelliği yoktur: nitelik açıkça eklenip kaldırılır.
+    var moon = document.getElementById('ico-moon'), sun = document.getElementById('ico-sun');
+    if (n) { moon.setAttribute('hidden', ''); sun.removeAttribute('hidden'); } else { sun.setAttribute('hidden', ''); moon.removeAttribute('hidden'); }
+    root.style.setProperty('--flake', n ? '#dfe8ff' : '#ffffff');
+  }
+  document.getElementById('mode').onclick = function () { root.setAttribute('data-theme', isNight() ? 'day' : 'night'); paintMode(); };
+  if (mq && mq.addEventListener) mq.addEventListener('change', paintMode);
+  if (location.search.indexOf('night') >= 0) root.setAttribute('data-theme', 'night');
+  paintMode();
+})();
+</script>
 </body>
 </html>
